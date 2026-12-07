@@ -1,4 +1,7 @@
-import { defaultPokerCards } from "@/shared/poker-constants";
+import {
+  defaultPokerCards,
+  MAX_PLAYER_NAME_LENGTH,
+} from "@/shared/poker-constants";
 import type {
   cardType,
   gameType,
@@ -15,6 +18,14 @@ const disconnectionTimeouts = new Map<string, NodeJS.Timeout>();
  * 25 segundos do "ping" do socket.io + 20 segundos do "pong"
  */
 const DISCONNECTION_DELAY = 300000; // 300 segundos ou 5 minutos
+
+function sanitizePlayerName(name: unknown): string {
+  if (typeof name !== "string") {
+    return "";
+  }
+
+  return name.trim().slice(0, MAX_PLAYER_NAME_LENGTH);
+}
 
 function addPlayer(
   gameId: string,
@@ -34,7 +45,7 @@ function addPlayer(
     card: player.card,
     id: player.id,
     isOpen: false,
-    name: player.name,
+    name: sanitizePlayerName(player.name),
   };
 
   game.players.push(newPlayer);
