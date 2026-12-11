@@ -2,7 +2,10 @@ import type { gameType, setPlayerCardEventType } from "@/shared/poker-types";
 import { nanoid } from "nanoid";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { socket } from "../lib/socket";
-import { defaultPokerCards } from "@/shared/poker-constants";
+import {
+  defaultPokerCards,
+  MAX_PLAYER_NAME_LENGTH,
+} from "@/shared/poker-constants";
 import { useReconnection } from "./useReconnection";
 import { useUserId } from "./useUserId";
 
@@ -63,12 +66,15 @@ export function usePokerGame() {
       playerName: string;
     }) => {
       const gameId = _gameId ? _gameId : nanoid();
-      saveGameData(gameId, playerName);
+      const sanitizedPlayerName = playerName
+        .trim()
+        .slice(0, MAX_PLAYER_NAME_LENGTH);
+      saveGameData(gameId, sanitizedPlayerName);
       window.history.pushState({}, "", `/rooms/${gameId}`);
 
       socket.emit("connectToGame", {
         gameId,
-        playerName,
+        playerName: sanitizedPlayerName,
         id: playerId,
       });
     },

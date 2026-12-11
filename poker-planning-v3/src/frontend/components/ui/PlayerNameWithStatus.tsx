@@ -17,6 +17,7 @@ export function PlayerNameWithStatus({
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <span
+        title={player.name}
         className={` ${isCurrentPlayer ? "font-bold" : "font-medium"} ${player.isDisconnected ? "text-gray-500 line-through" : ""} `}
       >
         {player.name}

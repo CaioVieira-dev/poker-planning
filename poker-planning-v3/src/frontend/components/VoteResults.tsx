@@ -11,9 +11,13 @@ import {
   TableRow,
 } from "./ui/table";
 import { useUrlParam } from "../hooks/useUrlParam";
+import { useUnanimousConfetti } from "../hooks/useUnanimousConfetti";
 import { BarChart3 } from "lucide-react";
 
 export function VoteResults() {
+  const { game } = usePokerGameContext();
+  useUnanimousConfetti(game?.players);
+
   const layout = useUrlParam("results", "progress-percentage");
 
   if (layout === "table") {

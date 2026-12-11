@@ -13,6 +13,7 @@ import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { useCallback, useEffect, useState } from "react";
 import { usePokerGameContext } from "./PokerGameContext";
+import { MAX_PLAYER_NAME_LENGTH } from "@/shared/poker-constants";
 
 export function EnterPoker() {
   const { connectToGame, playerId, game, manualReconnect, isPlayerOnGame } =
@@ -22,7 +23,7 @@ export function EnterPoker() {
 
   const enterOrCreateRoom = useCallback(() => {
     connectToGame({
-      playerName: name,
+      playerName: name.trim().slice(0, MAX_PLAYER_NAME_LENGTH),
       gameId: room,
     });
   }, [connectToGame, name, room]);
@@ -63,11 +64,19 @@ export function EnterPoker() {
           </DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-3">
-              <Label htmlFor="name">Nome na sala</Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="name">Nome na sala</Label>
+                <span className="text-muted-foreground text-xs">
+                  {name.length}/{MAX_PLAYER_NAME_LENGTH}
+                </span>
+              </div>
               <Input
                 id="name"
                 name="name"
-                onChange={(e) => setName(e.target.value)}
+                maxLength={MAX_PLAYER_NAME_LENGTH}
+                onChange={(e) =>
+                  setName(e.target.value.slice(0, MAX_PLAYER_NAME_LENGTH))
+                }
                 value={name}
                 // defaultValue="Pedro Duarte" //TODO: adicionar sugestão de nome aleatorio
               />
